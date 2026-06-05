@@ -1,0 +1,71 @@
+Expected output SHAPE for `go run . "<line with @mentions>"`.
+
+s04 is fully deterministic — there is no model call here, just parsing,
+provider dispatch, and prompt composition. So this output is byte-stable
+(modulo the actual file/dir contents on your disk), not just a "shape".
+
+---------------------------------------------------------------------------
+$ go run . -list
+
+  Registered context providers:
+    @currentDir   Current Directory — List the files in a directory
+    @file         Files — Read a file and inject its contents
+
+---------------------------------------------------------------------------
+$ go run . "summarize @file go.mod"
+
+  Resolved 1 context item(s) from 1 mention(s).
+
+  [system]
+  go.mod — go.mod
+  ```go.mod
+  module learn-continue/s04
+
+  go 1.23
+  ```
+
+  [user]
+  summarize
+
+---------------------------------------------------------------------------
+$ go run . "compare @file go.mod and @currentDir ."
+
+  Resolved 2 context item(s) from 2 mention(s).
+
+  [system]
+  go.mod — go.mod
+  ```go.mod
+  ...
+  ```
+
+  [system]
+  . — 7 entries in .
+  Files in .:
+  context.go
+  context_test.go
+  ...
+
+  [user]
+  compare and
+
+---------------------------------------------------------------------------
+$ go run . "hello @nope there"            # unknown provider
+
+  warning: no context provider named @nope (skipped)   <- stderr
+  Resolved 0 context item(s) from 1 mention(s).
+
+  [user]
+  hello
+
+What "correct" looks like:
+  - each resolved @mention becomes its own [system] block of context
+  - the user's residual prose (mentions stripped) becomes the [user] block
+  - an unknown @name prints a "warning:" to stderr and is skipped, not fatal
+  - exit code 0 (exit 2 only on no args; exit 1 only on a hard enrich error)
+
+What a problem looks like:
+  - "read X: no such file or directory"  → @file path is wrong / not under -dir
+  - everything swallowed into one mention → check the @-mention parsing rules
+
+The deterministic guarantee is enforced by context_test.go (t.TempDir),
+which runs offline with no network and no API key:  GOWORK=off go test ./...

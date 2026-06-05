@@ -21,15 +21,15 @@
 | # | 章节 | 机制（对应 `core/...`） | 状态 |
 | --- | --- | --- | --- |
 | s01 | [最小聊天循环](./docs/zh/s01-minimum-chat-loop.md) | `core/llm/streamChat.ts` + `core/llm/index.ts` `streamChat` | ✅ |
-| s02 | 提供方抽象 | `core/llm/index.ts` `BaseLLM` + `core/llm/llms/Anthropic.ts` | ⏳ |
-| s03 | 配置系统与按角色选模型 | `core/config/ConfigHandler.ts` + `core/config/load.ts` | ⏳ |
-| s04 | 上下文提供方（@-提及插件） | `core/context/index.ts` + `core/context/providers/index.ts` | ⏳ |
-| s05 | 代码库索引与检索 | `core/indexing/CodebaseIndexer.ts` + `core/context/retrieval/retrieval.ts` | ⏳ |
-| s06 | 工具调用与执行 | `core/tools/callTool.ts` | ⏳ |
-| s07 | 斜杠命令与提示词组装 | `core/commands/slash/customSlashCommand.ts` | ⏳ |
-| s08 | 自动补全（中间填充） | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ⏳ |
-| s09 | 流式 diff 与编辑应用 | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ⏳ |
-| s10 | MCP 集成与工具路由 | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ⏳ |
+| s02 | [提供方抽象](./docs/zh/s02-provider-abstraction.md) | `core/llm/index.ts` `BaseLLM` + `core/llm/llms/Anthropic.ts` | ✅ |
+| s03 | [配置系统与按角色选模型](./docs/zh/s03-config-system.md) | `core/config/ConfigHandler.ts` + `core/config/load.ts` | ✅ |
+| s04 | [上下文提供方（@-提及插件）](./docs/zh/s04-context-providers.md) | `core/context/index.ts` + `core/context/providers/index.ts` | ✅ |
+| s05 | [代码库索引与检索](./docs/zh/s05-codebase-indexing-retrieval.md) | `core/indexing/CodebaseIndexer.ts` + `core/context/retrieval/retrieval.ts` | ✅ |
+| s06 | [工具调用与执行](./docs/zh/s06-tool-calling.md) | `core/tools/callTool.ts` | ✅ |
+| s07 | [斜杠命令与提示词组装](./docs/zh/s07-slash-commands.md) | `core/commands/slash/customSlashCommand.ts` | ✅ |
+| s08 | [自动补全（中间填充）](./docs/zh/s08-autocomplete-fim.md) | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ✅ |
+| s09 | [流式 diff 与编辑应用](./docs/zh/s09-streaming-diff-edit.md) | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ✅ |
+| s10 | [MCP 集成与工具路由](./docs/zh/s10-mcp-integration.md) | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ✅ |
 | s_full | 全流程集成体 | 把 s01–s10 接成一个 agent REPL | ⏳ |
 | A | 附录A：上下文提供方插件系统 | `core/context/providers/index.ts` 注册表模式 | ⏳ |
 | B | 附录B：上游对照表 | 机制 → `core/...` → `sNN` 对照表 | ⏳ |

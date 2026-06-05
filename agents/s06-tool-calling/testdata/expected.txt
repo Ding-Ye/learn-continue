@@ -1,0 +1,21 @@
+== registered tools ==
+- ls: List files and folders in a given directory.
+- read_file: Read the full contents of an existing file.
+- run_terminal_command: Run a terminal command in the workspace directory and return its output.
+
+== dispatch ==
+[call_1] ls -> ok
+  tool_use_id=call_1
+  greeting.txt
+[call_2] read_file -> ok
+  tool_use_id=call_2
+  hello, tools
+[call_3] run_terminal_command -> ok
+  tool_use_id=call_3
+  hello from the shell
+[call_4] make_coffee -> error
+  tool_use_id=call_4
+  Error: tool "make_coffee" not found
+[call_5] read_file -> error
+  tool_use_id=call_5
+  Error: missing required argument "filepath" for tool "read_file"

@@ -21,15 +21,15 @@ Design principles:
 | # | Chapter | Mechanism (`core/...`) | Status |
 | --- | --- | --- | --- |
 | s01 | [Minimum chat loop](./docs/en/s01-minimum-chat-loop.md) | `core/llm/streamChat.ts` + `core/llm/index.ts` `streamChat` | ✅ |
-| s02 | Provider abstraction | `core/llm/index.ts` `BaseLLM` + `core/llm/llms/Anthropic.ts` | ⏳ |
-| s03 | Config system & models-by-role | `core/config/ConfigHandler.ts` + `core/config/load.ts` | ⏳ |
-| s04 | Context providers (@-mention plugins) | `core/context/index.ts` + `core/context/providers/index.ts` | ⏳ |
-| s05 | Codebase indexing & retrieval | `core/indexing/CodebaseIndexer.ts` + `core/context/retrieval/retrieval.ts` | ⏳ |
-| s06 | Tool calling & execution | `core/tools/callTool.ts` | ⏳ |
-| s07 | Slash commands & prompt composition | `core/commands/slash/customSlashCommand.ts` | ⏳ |
-| s08 | Autocomplete (fill-in-the-middle) | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ⏳ |
-| s09 | Streaming diff & edit apply | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ⏳ |
-| s10 | MCP integration & tool routing | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ⏳ |
+| s02 | [Provider abstraction](./docs/en/s02-provider-abstraction.md) | `core/llm/index.ts` `BaseLLM` + `core/llm/llms/Anthropic.ts` | ✅ |
+| s03 | [Config system & models-by-role](./docs/en/s03-config-system.md) | `core/config/ConfigHandler.ts` + `core/config/load.ts` | ✅ |
+| s04 | [Context providers (@-mention plugins)](./docs/en/s04-context-providers.md) | `core/context/index.ts` + `core/context/providers/index.ts` | ✅ |
+| s05 | [Codebase indexing & retrieval](./docs/en/s05-codebase-indexing-retrieval.md) | `core/indexing/CodebaseIndexer.ts` + `core/context/retrieval/retrieval.ts` | ✅ |
+| s06 | [Tool calling & execution](./docs/en/s06-tool-calling.md) | `core/tools/callTool.ts` | ✅ |
+| s07 | [Slash commands & prompt composition](./docs/en/s07-slash-commands.md) | `core/commands/slash/customSlashCommand.ts` | ✅ |
+| s08 | [Autocomplete (fill-in-the-middle)](./docs/en/s08-autocomplete-fim.md) | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ✅ |
+| s09 | [Streaming diff & edit apply](./docs/en/s09-streaming-diff-edit.md) | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ✅ |
+| s10 | [MCP integration & tool routing](./docs/en/s10-mcp-integration.md) | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ✅ |
 | s_full | Full integration | wires s01–s10 into one agent REPL | ⏳ |
 | A | Appendix A: context providers as a plugin system | `core/context/providers/index.ts` registry pattern | ⏳ |
 | B | Appendix B: upstream map | mechanism → `core/...` → `sNN` table | ⏳ |

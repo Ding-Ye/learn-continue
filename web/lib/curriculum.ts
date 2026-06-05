@@ -22,7 +22,7 @@ export const CURRICULUM: ChapterMeta[] = [
     slug: "s02-provider-abstraction",
     num: "s02",
     title: { zh: "提供方抽象", en: "Provider abstraction" },
-    available: false,
+    available: true,
   },
   {
     slug: "s03-config-system",
@@ -31,7 +31,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "配置系统与按角色选模型",
       en: "Config system & models-by-role",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s04-context-providers",
@@ -40,7 +40,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "上下文提供方（@-提及插件）",
       en: "Context providers (@-mention plugins)",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s05-codebase-indexing-retrieval",
@@ -49,13 +49,13 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "代码库索引与检索",
       en: "Codebase indexing & retrieval",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s06-tool-calling",
     num: "s06",
     title: { zh: "工具调用与执行", en: "Tool calling & execution" },
-    available: false,
+    available: true,
   },
   {
     slug: "s07-slash-commands",
@@ -64,7 +64,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "斜杠命令与提示词组装",
       en: "Slash commands & prompt composition",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s08-autocomplete-fim",
@@ -73,7 +73,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "自动补全（中间填充）",
       en: "Autocomplete (fill-in-the-middle)",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s09-streaming-diff-edit",
@@ -82,7 +82,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "流式 diff 与编辑应用",
       en: "Streaming diff & edit apply",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s10-mcp-integration",
@@ -91,7 +91,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "MCP 集成与工具路由",
       en: "MCP integration & tool routing",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "s_full-integration",

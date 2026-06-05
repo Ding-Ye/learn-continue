@@ -1,0 +1,78 @@
+Expected output SHAPE for `go run .` driving the s07 slash-command REPL.
+
+Two kinds of command appear here:
+  - "compose-only" commands (/edit, /help) are fully deterministic — no model
+    call, just prompt composition, so their output is byte-stable.
+  - "compose-and-call" commands (/commit, /summarize) and free-chat lines run
+    through the offline FakeProvider, which echoes the composed prompt. With a
+    real provider (s02's Anthropic/OpenAI) the prefix "echo: " is replaced by an
+    actual streamed reply — so for those, judge the *prompt that was composed*,
+    not the exact reply text.
+
+The REPL prints a one-line banner to stderr; everything below is stdout.
+
+---------------------------------------------------------------------------
+$ go run . -list
+
+  Registered slash commands:
+    /commit     Generate a commit message (streams via the LLM)
+    /edit       Compose an edit prompt for the given code
+    /help       List the available slash commands
+    /summarize  Summarize the given text in one sentence
+
+---------------------------------------------------------------------------
+$ echo '/help' | go run .
+
+  Available slash commands:
+    /commit   Generate a commit message (streams via the LLM)
+    /edit     Compose an edit prompt for the given code
+    /help     List the available slash commands
+    /summarize Summarize the given text in one sentence
+
+---------------------------------------------------------------------------
+$ echo '/edit make add variadic' | go run .       # compose-only
+
+  // main.go — the current file
+  ```go
+  func add(a, b int) int { return a + b }
+  ```
+
+  Rewrite the code above to satisfy this request, and reply with only the new code:
+  make add variadic
+
+---------------------------------------------------------------------------
+$ echo '/commit' | go run .                        # compose-AND-call (streams)
+
+  echo: // main.go — the current file ```go func add(a, b int) int { return a + b } ``` Generate a one-line commit message for the changes above.
+
+---------------------------------------------------------------------------
+$ echo '/summarize the quick brown fox' | go run . # custom YAML command
+
+  echo: Summarize the following in one sentence: the quick brown fox
+
+---------------------------------------------------------------------------
+$ echo 'hello there friend' | go run .             # NOT a slash command → free chat
+
+  echo: hello there friend
+
+---------------------------------------------------------------------------
+$ echo '/nope x' | go run .                        # unknown command
+
+  error: unknown slash command /nope (try /help)    <- stderr
+
+What "correct" looks like:
+  - a line starting with "/" is parsed into a command name + args and dispatched
+  - /edit and /help compose deterministic text (no model call)
+  - /commit, /summarize, and any non-slash line stream through the provider
+    (FakeProvider echoes; a real provider would stream a reply)
+  - an unknown "/name" prints a "error:" to stderr and is NOT fatal to the REPL
+  - context items (here a fixed main.go snippet) are folded in *before* the
+    instruction
+
+What a problem looks like:
+  - the whole line treated as chat → the leading "/" was lost before ParseSlash
+  - "/commit needs an LLM provider" → CommandContext.LLM was nil
+  - panic on empty input → a command forgot its empty-arg guard
+
+The deterministic guarantees are enforced by slash_test.go, which runs offline
+with no network and no API key:  GOWORK=off go test ./...

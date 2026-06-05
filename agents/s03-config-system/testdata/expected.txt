@@ -1,0 +1,14 @@
+$ go run . -config testdata/config.json
+
+loaded testdata/config.json — 5 model(s), 1 reload(s)
+
+resolved models by role:
+  chat:         Claude Sonnet via anthropic/claude-sonnet-4
+  edit:         Claude Haiku (fast edits) via anthropic/claude-haiku-4
+  autocomplete: Codestral via openai/codestral-latest
+  embed:        Text Embedding 3 via openai/text-embedding-3-small
+  rerank:       Claude Sonnet via anthropic/claude-sonnet-4  [fallback -> chat]
+
+demo StreamChat for role "chat":
+  (using anthropic/claude-sonnet-4)
+  Hello from anthropic/claude-sonnet-4 (offline stub).

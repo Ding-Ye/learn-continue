@@ -1,0 +1,32 @@
+// Expected output for `go run .` (run from inside agents/s10-mcp-integration).
+//
+// Unlike s01/s02 there is NO network and NO model here: the MCP server is the
+// in-process FakeMCPServer reached over an in-process Transport, so this output
+// IS reproducible byte-for-byte.
+//
+//   $ go run .
+//   connected to MCP server "demo-fs", discovered 2 tools
+//   registry now exposes:
+//     - add: Add two numbers and return the sum.
+//     - echo: Echo the provided text back to the caller.
+//   call "echo" -> hello from MCP over JSON-RPC
+//   call "add" -> 5
+//
+// What "correct" looks like:
+//   - a "connected to MCP server ... discovered 2 tools" line (the initialize
+//     handshake + tools/list both succeeded)
+//   - the two discovered tools listed in NAME-SORTED order (add before echo) —
+//     the registry sorts so the model sees a deterministic surface
+//   - each tools/call routed over JSON-RPC returns its result: echo replays its
+//     text, add returns the sum "5"
+//   - exit code 0
+//
+// `go test ./...` → PASS (8 tests), all offline via the in-process transport:
+//   - TestInitializeHandshake          initialize negotiates the protocol version
+//   - TestListToolsMappedToToolSchema  tools/list maps inputSchema → ToolSchema
+//   - TestCallToolReturnsResult        tools/call routes and returns ContextItems
+//   - TestUnknownMethodError           unknown method → -32601, surfaced as error
+//   - TestMalformedRequestError        unmarshalable params caught by transport
+//   - TestToolLevelErrorBecomesGoError isError:true → Go error with the message
+//   - TestMergeMCPToolsIntoRegistry    discover + merge into the local registry
+//   - TestContextCancellationHonored   cancelled context returns context.Canceled

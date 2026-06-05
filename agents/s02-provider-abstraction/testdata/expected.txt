@@ -1,0 +1,44 @@
+s02 expected output shapes (deterministic; verified by provider_test.go)
+========================================================================
+
+Live `go run .` output is non-deterministic (depends on the model + prompt),
+so the offline tests assert the SHAPE of the decoded stream against recorded
+SSE. These are the canonical expected values.
+
+--- Anthropic SSE -> assembled text (TestStreamAssembledBothProviders) ---
+stream events:
+  message_start
+  content_block_delta text_delta "Hello"
+  content_block_delta text_delta ", world"
+  message_stop
+assembled: "Hello, world"
+
+--- OpenAI-compatible SSE -> assembled text (same test) ---
+stream events:
+  delta.content "Hello"
+  delta.content ", world"
+  [DONE]
+assembled: "Hello, world"
+
+--- Anthropic tool_use assembly (TestStreamAssemblesToolUse) ---
+stream events:
+  content_block_start tool_use id=call_9 name=read_file
+  content_block_delta input_json_delta {"path":
+  content_block_delta input_json_delta "go.mod"}
+  content_block_stop
+  message_stop
+tool_use chunks: 1
+  name:  read_file
+  input: {"path": "go.mod"}
+
+--- registry (TestRegistryConstructsByName / TestUnknownProviderError) ---
+constructLLM("anthropic", ...) -> *AnthropicProvider, Name()=="anthropic"
+constructLLM("openai",    ...) -> *OpenAIProvider,    Name()=="openai"
+constructLLM("does-not-exist", ...) -> error: unknown provider "does-not-exist" (registered: [anthropic openai])
+
+--- live demo shape (go run . -provider <name> "...") ---
+$ ANTHROPIC_API_KEY=... go run . -provider anthropic "say hi in 3 words"
+Hi there, friend
+$ OPENAI_API_KEY=... go run . -provider openai "say hi in 3 words"
+Hello to you
+(text streams token-by-token; exact words vary by model)

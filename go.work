@@ -1,3 +1,14 @@
 go 1.23
 
-use ./agents/s01-minimum-chat-loop
+use (
+	./agents/s01-minimum-chat-loop
+	./agents/s02-provider-abstraction
+	./agents/s03-config-system
+	./agents/s04-context-providers
+	./agents/s05-codebase-indexing-retrieval
+	./agents/s06-tool-calling
+	./agents/s07-slash-commands
+	./agents/s08-autocomplete-fim
+	./agents/s09-streaming-diff-edit
+	./agents/s10-mcp-integration
+)

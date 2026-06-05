@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "title": "Claude Sonnet",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4",
+      "apiKey": "sk-ant-xxxx",
+      "role": "chat"
+    },
+    {
+      "title": "GPT-4o",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "apiKey": "sk-xxxx",
+      "role": "chat"
+    },
+    {
+      "title": "Claude Haiku (fast edits)",
+      "provider": "anthropic",
+      "model": "claude-haiku-4",
+      "role": "edit"
+    },
+    {
+      "title": "Codestral",
+      "provider": "openai",
+      "model": "codestral-latest",
+      "role": "autocomplete"
+    },
+    {
+      "title": "Text Embedding 3",
+      "provider": "openai",
+      "model": "text-embedding-3-small",
+      "role": "embed"
+    }
+  ],
+  "contextProviders": ["file", "codebase"],
+  "systemMessage": "You are a helpful coding assistant."
+}

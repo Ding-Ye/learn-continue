@@ -21,6 +21,15 @@ jobs:
       matrix:
         session:
           - s01-minimum-chat-loop
+          - s02-provider-abstraction
+          - s03-config-system
+          - s04-context-providers
+          - s05-codebase-indexing-retrieval
+          - s06-tool-calling
+          - s07-slash-commands
+          - s08-autocomplete-fim
+          - s09-streaming-diff-edit
+          - s10-mcp-integration
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5

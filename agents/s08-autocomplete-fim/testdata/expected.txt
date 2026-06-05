@@ -1,0 +1,46 @@
+# Expected output SHAPE for the s08 FIM autocomplete demo.
+# The fakeProvider is deterministic and offline, so the default run is byte-stable.
+#
+# $ go run .
+# (stdout):
+
+completion: "+ b"
+── result ──
+func add(a, b int) int {
+	// sum the two operands
+	return a + b
+}
+
+# ---------------------------------------------------------------------------
+# $ go run . -v
+# (stderr shows the pipeline; stdout is the same `── result ──` block above):
+#
+# ── file ──
+# func add(a, b int) int {
+# 	// sum the two operands
+# 	return a
+# }
+#
+# ── cursor at line 2, col 12 ──
+# PREFIX <<<func add(a, b int) int {
+# 	// sum the two operands
+# 	return a >>>
+# SUFFIX <<<
+# }>>>
+#
+# ── FIM prompt (what the model receives) ──
+# <fim_prefix>func add(a, b int) int {
+# 	// sum the two operands
+# 	return a <fim_suffix>
+# }<fim_middle>
+#
+# ── raw completion (what the model returns) ──
+# <<<+ b
+# }
+# // trailing junk the model hallucinated>>>
+#
+# ── post-processed (what gets inserted) ──
+#
+# Note how post-processing turns the messy raw infill ("+ b\n}\n// trailing junk")
+# into just "+ b": stopAtBracket drops the runaway tail at the unmatched '}', and
+# the blank/overlap checks keep the insertion to the single real completion.

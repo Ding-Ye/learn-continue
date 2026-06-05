@@ -1,0 +1,33 @@
+# Expected output SHAPE for `go run .` (s09 demo).
+#
+# This demo is fully deterministic — the "model output" is a hard-coded slice fed
+# through a channel — so the bytes below are exactly reproducible (unlike the
+# LLM-backed chapters). stderr carries the one-line summary; stdout carries the
+# streaming diff (gutter "+" new, "-" old, " " same) and the applied file.
+
+# ---- stderr ----
+diffing 5 original lines against a 9-line rewrite stream
+
+# ---- stdout ----
+streaming diff:
+  package greet
+
+  func Hello(name string) string {
++ 	return "Hello, " + name + "!"
+- 	return "Hi " + name
+  }
++
++ func Goodbye(name string) string {
++ 	return "Bye " + name
++ }
+
+applied result:
+package greet
+
+func Hello(name string) string {
+	return "Hello, " + name + "!"
+}
+
+func Goodbye(name string) string {
+	return "Bye " + name
+}

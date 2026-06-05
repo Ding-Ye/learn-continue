@@ -1,0 +1,44 @@
+// Expected output SHAPE for `go run . -dir <path> -query "<text>" [-k N]`.
+//
+// Unlike s01/s02 there is NO network and NO model here: the embedder is the
+// deterministic offline toyEmbedder, so this output IS reproducible for a given
+// directory + query. The exact chunks depend on which files you point -dir at,
+// so what follows is the *shape* you should see, not a byte-exact transcript.
+//
+// Example (run from inside agents/s05-codebase-indexing-retrieval):
+//
+//   $ go run . -dir . -query "cosine similarity ranking search" -k 2
+//   indexed 98 chunks from .
+//   1. provider.go (73-80)
+//      ```provider.go
+//   // fixed dimension, so that cosine similarity is meaningful and tests are stable.
+//   type Embedder interface {
+//   	Embed(text string) []float64
+//   }
+//   ...
+//   ```
+//   2. index.go (137-144)
+//      ```index.go
+//   // keywordWeight scales the keyword-overlap boost added on top of cosine. The
+//   ...
+//   ```
+//
+// What "correct" looks like:
+//   - a "indexed N chunks from <dir>" line on stderr (N > 0 for a source dir)
+//   - results numbered 1..k, each "basename (start-end)" with 1-BASED line nums
+//   - each result's body is fenced under its path; the top hit literally relates
+//     to the query terms (the cosine + keyword ranking is working)
+//   - exit code 0
+//
+// What a problem looks like:
+//   - "(no results)"                  → empty/invalid -dir, or every file skipped
+//   - top hit unrelated to the query  → expected for very short queries; the toy
+//                                        embedder is surface-level, not semantic
+//                                        (see the FIDELITY GAP note in provider.go)
+//   - garbage/binary text in a chunk  → a non-source file slipped past
+//                                        indexableFile; normally .git, binaries,
+//                                        and extension-less files are skipped
+//
+// The deterministic guarantees (chunking, embedding, ranking, top-k, empty
+// index) are pinned by the tests, which run fully offline with no flags:
+//   GOWORK=off go test ./...
