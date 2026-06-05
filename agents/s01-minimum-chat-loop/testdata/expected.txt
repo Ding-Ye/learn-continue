@@ -1,0 +1,28 @@
+// Expected output SHAPE for `go run . "<prompt>"`.
+//
+// The reply text is non-deterministic (it comes from a live model), so this is
+// the *shape* you should see, not a byte-exact transcript. The point of s01 is
+// the STREAMING: the answer appears incrementally, token by token, then a
+// trailing newline — it does not arrive all at once.
+//
+// Example: go run . -provider anthropic "explain a goroutine in one sentence"
+//
+//   A goroutine is a lightweight, runtime-scheduled thread of execution that
+//   lets a Go program run functions concurrently with very little overhead.
+//
+// Example: go run . -provider deepseek "say hello"
+//
+//   Hello! How can I help you today?
+//
+// What "correct" looks like:
+//   - text streams out progressively (visible if the model is slow), not in one blob
+//   - exactly one trailing newline after the reply
+//   - exit code 0
+//
+// What a problem looks like:
+//   - "ANTHROPIC_API_KEY is not set ..."        → export the key for your provider
+//   - "anthropic API 401: ..." / "... 4xx ..."  → bad/missing key or model id
+//   - a hang with no output                      → network / wrong -base-url
+//
+// The deterministic, offline guarantee lives in the tests (fakeProvider +
+// httptest), which run with no API key:  GOWORK=off go test ./...
