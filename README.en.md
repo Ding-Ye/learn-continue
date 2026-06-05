@@ -68,3 +68,7 @@ npm run dev          # open http://localhost:3000
 ## License
 
 [MIT](./LICENSE) © 2026 Ding-Ye
+
+## Multi-model support
+
+Every chapter that calls an LLM (s01, s02) supports multiple backends through the Provider abstraction: native Anthropic plus any OpenAI-compatible endpoint (DeepSeek / Qwen / Moonshot / Groq / OpenRouter / local vLLM). See the [multi-model guide](docs/en/multi-model.md).
