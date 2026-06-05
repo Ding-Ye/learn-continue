@@ -30,9 +30,9 @@
 | s08 | [自动补全（中间填充）](./docs/zh/s08-autocomplete-fim.md) | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ✅ |
 | s09 | [流式 diff 与编辑应用](./docs/zh/s09-streaming-diff-edit.md) | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ✅ |
 | s10 | [MCP 集成与工具路由](./docs/zh/s10-mcp-integration.md) | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ✅ |
-| s_full | 全流程集成体 | 把 s01–s10 接成一个 agent REPL | ⏳ |
-| A | 附录A：上下文提供方插件系统 | `core/context/providers/index.ts` 注册表模式 | ⏳ |
-| B | 附录B：上游对照表 | 机制 → `core/...` → `sNN` 对照表 | ⏳ |
+| s_full | 全流程集成体 | 把 s01–s10 接成一个 agent REPL | ✅ |
+| A | 附录A：上下文提供方插件系统 | `core/context/providers/index.ts` 注册表模式 | ✅ |
+| B | 附录B：上游对照表 | 机制 → `core/...` → `sNN` 对照表 | ✅ |
 
 ## 快速开始
 

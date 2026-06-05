@@ -97,7 +97,7 @@ export const CURRICULUM: ChapterMeta[] = [
     slug: "s_full-integration",
     num: "s_full",
     title: { zh: "全流程集成体", en: "Full integration" },
-    available: false,
+    available: true,
   },
   {
     slug: "appendix-a-context-providers-plugin-system",
@@ -106,7 +106,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "附录A：上下文提供方插件系统",
       en: "Appendix A: context providers as a plugin system",
     },
-    available: false,
+    available: true,
   },
   {
     slug: "appendix-b-upstream-map",
@@ -115,7 +115,7 @@ export const CURRICULUM: ChapterMeta[] = [
       zh: "附录B：上游对照表",
       en: "Appendix B: upstream map",
     },
-    available: false,
+    available: true,
   },
 ];
 

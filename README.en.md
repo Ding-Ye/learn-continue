@@ -30,9 +30,9 @@ Design principles:
 | s08 | [Autocomplete (fill-in-the-middle)](./docs/en/s08-autocomplete-fim.md) | `core/autocomplete/CompletionProvider.ts` + `core/llm/index.ts` `streamFim` | ✅ |
 | s09 | [Streaming diff & edit apply](./docs/en/s09-streaming-diff-edit.md) | `core/diff/streamDiff.ts` + `core/edit/streamDiffLines.ts` | ✅ |
 | s10 | [MCP integration & tool routing](./docs/en/s10-mcp-integration.md) | `core/context/mcp/MCPManagerSingleton.ts` + `core/tools/callTool.ts` | ✅ |
-| s_full | Full integration | wires s01–s10 into one agent REPL | ⏳ |
-| A | Appendix A: context providers as a plugin system | `core/context/providers/index.ts` registry pattern | ⏳ |
-| B | Appendix B: upstream map | mechanism → `core/...` → `sNN` table | ⏳ |
+| s_full | Full integration | wires s01–s10 into one agent REPL | ✅ |
+| A | Appendix A: context providers as a plugin system | `core/context/providers/index.ts` registry pattern | ✅ |
+| B | Appendix B: upstream map | mechanism → `core/...` → `sNN` table | ✅ |
 
 ## Quickstart
 
